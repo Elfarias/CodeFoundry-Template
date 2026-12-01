@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+dist/
+coverage/
+
+# Config files (managed separately)
+*.config.js
+*.config.ts
+*.config.mjs
+
+# BMad installed files (not our code)
+_bmad/
+.agents/skills/
+.opencode/commands/
+
+# Documentation
+*.md
+*.yaml
+*.yml
+
+# Lock files
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+# Generated files
+scripts/project-summary.json

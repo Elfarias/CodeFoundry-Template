@@ -1,0 +1,24 @@
+# Dependências do Node.js (EVITAR ENVIAR PARA O GIT)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Caches e temporários de testes / builds
+.vite/
+.vitest-cache/
+.vite-temp/
+dist/
+coverage/
+
+# Variáveis de ambiente com dados sensíveis
+.env
+.env.local
+
+# Ficheiros do sistema operativo
+.DS_Store
+Thumbs.db
+# Backups e exportações geradas localmente
+*.bak
+# Arquivos gerados
+scripts/project-summary.json
