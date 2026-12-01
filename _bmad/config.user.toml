@@ -10,7 +10,7 @@
 # ─────────────────────────────────────────────────────────────────
 
 [core]
-user_name = "Elon"
+user_name = "{{OWNER}}"
 communication_language = "Portugues (BR)"
 
 [modules.bmm]

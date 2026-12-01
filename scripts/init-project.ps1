@@ -122,8 +122,9 @@ $textMap = @{
   "{{YEAR}}"                = (Get-Date).Year.ToString()
 }
 Get-ChildItem -LiteralPath $root -Filter *.md -File | ForEach-Object { Update-TextFile $_.FullName $textMap }
-foreach ($rel in @("_bmad\config.toml", "_bmad\bmm\config.yaml", "_bmad\core\config.yaml")) {
-  Update-TextFile (Join-Path $root $rel) @{ "{{PROJECT_NAME}}" = $Name }
+$safeOwner = $Owner.Replace('"', "'").Replace('\', '/')
+foreach ($rel in @("_bmad\config.toml", "_bmad\config.user.toml", "_bmad\bmm\config.yaml", "_bmad\core\config.yaml")) {
+  Update-TextFile (Join-Path $root $rel) @{ "{{PROJECT_NAME}}" = $Name; "{{OWNER}}" = $safeOwner }
 }
 $descJson = ConvertTo-Json $Description
 Update-TextFile (Join-Path $root "package.json") @{

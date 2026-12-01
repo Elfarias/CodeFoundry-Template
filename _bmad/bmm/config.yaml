@@ -9,7 +9,7 @@ implementation_artifacts: "{project-root}/_bmad-output/implementation-artifacts"
 project_knowledge: "{project-root}/docs"
 
 # Core Configuration Values
-user_name: Elon
+user_name: "{{OWNER}}"
 project_name: "{{PROJECT_NAME}}"
 communication_language: Portugues (BR)
 document_output_language: Portugues

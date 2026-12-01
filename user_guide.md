@@ -264,9 +264,17 @@ O arquivo `src/index.ts` é só um exemplo mínimo, para o gate de qualidade ter
 
 ### E no Claude Code?
 
-O Claude Code também funciona no projeto e respeita o `AGENTS.md` e os hooks de segurança. Os comandos `/project-coach` e `/bmad-*` são do OpenCode. No Claude Code, peça em linguagem natural, por exemplo:
+O Claude Code também funciona no projeto e respeita o `AGENTS.md` e os hooks de segurança. O **`/project-coach` funciona nele também** (`.claude/commands/project-coach.md`), com o mesmo menu:
 
-> "Siga a skill em `.agents/skills/bmad-project-coach/SKILL.md` e faça a retomada de sessão (RS)."
+```text
+/project-coach RS
+```
+
+> **Recomendado:** o Coach precisa seguir instruções longas e usar ferramentas (ler arquivos, rodar `git status`). Modelos pequenos ou gratuitos no OpenCode costumam falhar nisso. No Claude Code ele roda com o modelo da sua assinatura.
+
+Os fluxos `/bmad-*` existem como comandos só no OpenCode. No Claude Code, o Coach (código **BM**) indica a skill certa, ou você pede diretamente, por exemplo:
+
+> "Siga a skill em `.agents/skills/bmad-product-brief/SKILL.md` e me ajude a criar o product brief."
 
 ---
 
@@ -529,6 +537,7 @@ Regras de ouro:
 | Commit recusado | O pre-commit rodou o gate e algo falhou | Corrija e tente de novo; **não** use `--no-verify` (o hook bloqueia) |
 | `/project-coach` não aparece no OpenCode | OpenCode aberto fora da raiz do projeto | Abra o OpenCode na pasta do projeto |
 | O Coach não consegue resolver a configuração do BMad | `uv` não instalado | Instale o `uv`; o Coach também sabe ler os arquivos manualmente |
+| O Coach responde em inglês, sem 🧭, sem menu, ou diz que "não tem detalhes do menu" | Modelo pequeno ou gratuito que não executa as ferramentas da skill e obedece à regra de brevidade do agente *Build* | Troque para um modelo com bom suporte a ferramentas (no OpenCode: comando `/models` ou paleta `ctrl+p`) e rode `/project-coach RS` de novo. Modelos "nano" e "mini" costumam falhar nesse fluxo |
 | Hooks do Claude Code não pedem confirmação | Sessão aberta antes de os hooks existirem | Abra uma nova sessão ou revise em `/hooks` |
 | `npm install` mostra vulnerabilidades | Avisos de dependências de desenvolvimento | Avalie com `npm audit`; atualizar pacotes é Nível C |
 
